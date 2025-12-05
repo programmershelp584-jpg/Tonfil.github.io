@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AsserDev – HIGH SUPER ULTRA ELITE</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* Reset & Base */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; scroll-behavior:smooth; }
+body { background:#0f111a; color:#e0e0e0; transition: background 0.5s, color 0.5s; }
+a { text-decoration:none; color:#1abc9c; }
+
+/* Header */
+header { text-align:center; padding:120px 10%; position:relative; overflow:hidden; }
+header h1 { font-size:3rem; color:#1abc9c; margin-bottom:10px; }
+header h2 { font-size:1.5rem; color:#ccc; }
+#typing { display:inline; border-right:2px solid #1abc9c; padding-right:5px; animation:blink 0.8s infinite; }
+@keyframes blink {0%,50%,100%{border-color:#1abc9c;}25%,75%{border-color:transparent;}}
+
+/* Skill Cards Grid */
+.skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:30px; margin-top:50px; }
+
+/* Hover Cards */
+.skill-card {
+  background:#222539;
+  border-radius:16px;
+  padding:30px 20px;
+  text-align:center;
+  position:relative;
+  cursor:pointer;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.skill-card:hover { transform: translateY(-15px) scale(1.05); box-shadow:0 20px 50px rgba(26,188,156,0.6); }
+
+/* Description overlay */
+.skill-card .desc {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  max-height:0;
+  overflow:hidden;
+  background:rgba(26,188,156,0.9);
+  color:#0f111a;
+  padding:20px;
+  border-radius:0 0 16px 16px;
+  transition:max-height 0.5s ease-in-out;
+}
+.skill-card:hover .desc { max-height:200px; }
+
+/* Card Titles */
+.skill-card h3 { color:#1abc9c; margin-bottom:10px; z-index:2; position:relative; }
+
+/* Buttons inside Cards */
+.skill-card button {
+  margin-top:10px;
+  padding:8px 16px;
+  border:none;
+  border-radius:8px;
+  background:#0f111a;
+  color:#1abc9c;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+.skill-card button:hover { background:#1abc9c; color:#0f111a; }
+
+/* Footer */
+footer { text-align:center; padding:40px 10%; background:#1c1f2a; color:#999; margin-top:60px; }
+
+/* Particle Background */
+#particles { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div id="particles"></div>
+  <h1>AsserDev</h1>
+  <h2>I am <span id="typing"></span></h2>
+</header>
+
+<section>
+<h2 style="text-align:center; margin-bottom:40px;">Elite Skills & Projects</h2>
+<div class="skills">
+
+  <!-- HTML Card -->
+  <div class="skill-card">
+    <h3>HTML5</h3>
+    <div class="desc">
+      <p>Mastered semantic structures, meta tags, and ultra-responsive layouts. Elite-level markup for professional websites.</p>
+      <button onclick="alert('HTML5 Card Clicked!')">More Info</button>
+    </div>
+  </div>
+
+  <!-- CSS Card -->
+  <div class="skill-card">
+    <h3>CSS3</h3>
+    <div class="desc">
+      <p>Advanced animations, flex/grid mastery, hover effects, and fully responsive elite layouts.</p>
+      <button onclick="alert('CSS3 Card Clicked!')">More Info</button>
+    </div>
+  </div>
+
+  <!-- JavaScript Card -->
+  <div class="skill-card">
+    <h3>JavaScript</h3>
+    <div class="desc">
+      <p>DOM manipulation, event-driven programming, async handling, interactive UI/UX for professional apps.</p>
+      <button onclick="alert('JavaScript Card Clicked!')">More Info</button>
+    </div>
+  </div>
+
+  <!-- Python Card -->
+  <div class="skill-card">
+    <h3>Python</h3>
+    <div class="desc">
+      <p>Automation scripts, backend logic, API integration, data handling. True elite super dev level.</p>
+      <button onclick="alert('Python Card Clicked!')">More Info</button>
+    </div>
+  </div>
+
+  <!-- SQL Card -->
+  <div class="skill-card">
+    <h3>SQL</h3>
+    <div class="desc">
+      <p>Database design, queries, data storage and retrieval. Supports ultra-professional applications.</p>
+      <button onclick="alert('SQL Card Clicked!')">More Info</button>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2025 AsserDev – HIGH SUPER ULTRA ELITE DEV HTML5 MASTER</p>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+<script>
+// Particle background
+tsParticles.load("particles", {
+  "particles": {
+    "number": { "value": 70 },
+    "size": { "value": 3 },
+    "move": { "speed": 2 },
+    "opacity": { "value": 0.6 },
+    "shape": { "type": "circle" },
+    "color": { "value": "#1abc9c" }
+  },
+  "interactivity": { "events": { "onhover": { "enable": true, "mode": "repulse" } } }
+});
+
+// Typing effect
+const typingText = ["a Python Developer","an Automation Expert","an HTML5 Master"];
+let i=0,j=0,currentText="",isDeleting=false;
+const typingElement = document.getElementById("typing");
+function type(){ 
+  if(i >= typingText.length) i=0;
+  let fullText = typingText[i];
+  if(isDeleting){ currentText = fullText.substring(0,j--);}
+  else { currentText = fullText.substring(0,j++);}
+  typingElement.textContent=currentText;
+  if(!isDeleting && j===fullText.length){isDeleting=true; setTimeout(type,1000); return;}
+  if(isDeleting && j===0){isDeleting=false; i++; setTimeout(type,500); return;}
+  setTimeout(type,150);
+}
+type();
+</script>
+
+</body>
+</html>
